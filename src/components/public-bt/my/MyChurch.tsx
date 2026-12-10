@@ -129,6 +129,9 @@ const CSS = `
 .myd-partner p { margin-top: 4px; font-size: 14px; color: var(--bt-body); }
 `;
 
+/** HURO Serve: each team's run sheets, to-dos, service plans and repair requests (signs in with the same Mary Banks ID). */
+const SERVE_URL = "https://serve.marybanks.net";
+
 const TONES = {
   sky: { bg: "#f0f9ff", fg: "#0369a1" },
   rose: { bg: "#fff1f2", fg: "#e11d48" },
@@ -459,6 +462,16 @@ export const MyChurch: React.FC<Props> = ({ subDomain, churchId, centers, latest
           ) : (
             <p className="my-empty">No serving dates scheduled. Every center runs on people who give their gifts.<br /><Link href="/next-steps#serve">Serve at my center</Link></p>
           )}
+          {(groups.length > 0 || upcomingServing.length > 0 || me?.staff?.isAdmin) && (
+            <a className="myd-row" href={SERVE_URL} style={{ marginTop: 12 }} {...trackAttrs("serve_opened", { placement: "my_church" })}>
+              <span className="myd-dot" style={{ background: TONES.sky.bg, color: TONES.sky.fg }}><IconCheck size={16} /></span>
+              <span style={{ minWidth: 0, flex: 1 }}>
+                <span style={{ display: "block", fontSize: 12, color: "var(--bt-body)" }}>HURO Serve</span>
+                <span className="my-serif" style={{ display: "block", fontSize: "1rem", color: "var(--bt-ink)" }}>My team&rsquo;s checklists, to-dos and schedule</span>
+              </span>
+              <IconChevronRight size={16} />
+            </a>
+          )}
         </Card>
       </div>
 
@@ -518,7 +531,7 @@ export const MyChurch: React.FC<Props> = ({ subDomain, churchId, centers, latest
 
       {me?.staff?.isAdmin && (
         <p style={{ fontSize: 14, color: "var(--bt-body)" }}>
-          You help lead {me.staff.campuses.length === 1 ? me.staff.campuses[0].name : "your centers"}. <a className="bt-link" href="/api/auth/mbid/start?target=admin">Open the church admin</a>
+          You help lead {me.staff.campuses.length === 1 ? me.staff.campuses[0].name : "your centers"}. <a className="bt-link" href="/api/auth/mbid/start?target=admin">Open the church admin</a> or <a className="bt-link" href={SERVE_URL}>HURO Serve</a>
         </p>
       )}
     </MyFrame>
